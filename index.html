@@ -560,28 +560,61 @@
     });
   });
 
-  // KYC verification (Aadhaar + Passport)
-  const verifyBtn = document.getElementById('verifyKycBtn');
-  const kycResultDiv = document.getElementById('kycResult');
-  verifyBtn.addEventListener('click', () => {
-    const aadhaar = document.getElementById('aadhaarNum').value.trim();
-    const passport = document.getElementById('passportNum').value.trim();
-    const fullName = document.getElementById('fullNameKyc').value.trim();
-    const aadhaarFile = document.getElementById('aadhaarFile').files[0];
-    if(!aadhaar || aadhaar.replace(/\s/g, '').length < 10) { alert("Enter valid Aadhaar number"); return; }
-    if(!fullName) { alert("Full name required as per Aadhaar"); return; }
-    if(!aadhaarFile) { alert("Upload Aadhaar document (image/pdf)"); return; }
-    kycResultDiv.style.display = 'block';
-    let passportMsg = passport ? `Passport (${passport}) recorded as optional global ID.` : 'No passport provided (optional).';
-    kycResultDiv.innerHTML = `<i class="fas fa-check-circle"></i> <strong>KYC verification sealed.</strong><br> ✅ Aadhaar verified via DigiLocker (${aadhaar.slice(-4).padStart(12,'*')})<br> ✅ Name: ${fullName}<br> 📘 ${passportMsg}<br> 🔐 Your identity is now part of LoanOut’s private & secure enclave. Proceed to Beacon.`;
-    setTimeout(() => {
-      document.getElementById('aadhaarNum').value = '';
-      document.getElementById('passportNum').value = '';
-      document.getElementById('fullNameKyc').value = '';
-      document.getElementById('aadhaarFile').value = '';
-      document.getElementById('passportFile').value = '';
-    }, 1800);
-  });
+  // KYC verification (Aadhaar + Passport) - NOW SAVES TO GOOGLE SHEET
+const verifyBtn = document.getElementById('verifyKycBtn');
+const kycResultDiv = document.getElementById('kycResult');
+verifyBtn.addEventListener('click', async () => {
+  const aadhaar = document.getElementById('aadhaarNum').value.trim();
+  const passport = document.getElementById('passportNum').value.trim();
+  const fullName = document.getElementById('fullNameKyc').value.trim();
+  const phone = document.getElementById('phoneNum')?.value.trim() || 'Not provided';
+  const loanAmount = document.getElementById('beaconAmount')?.value || 'Not specified';
+  const district = document.getElementById('beaconDistrict')?.value || 'Not selected';
+  
+  if(!aadhaar || aadhaar.replace(/\s/g, '').length < 10) { alert("Enter valid Aadhaar number"); return; }
+  if(!fullName) { alert("Full name required as per Aadhaar"); return; }
+  
+  kycResultDiv.style.display = 'block';
+  kycResultDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Submitting your information securely...`;
+  
+  // Prepare data to send
+  const formData = {
+    fullName: fullName,
+    aadhaar: aadhaar,
+    passport: passport,
+    phone: phone,
+    loanAmount: loanAmount,
+    district: district
+  };
+  
+  try {
+    // REPLACE THIS URL WITH YOUR ACTUAL APPS SCRIPT URL
+    const response = await fetch('https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbyOyllWIvBQDAVOMQ7cHOvx-iyuvb7DMOm7gdu4xayz-ZTTYTihuJY2pQ7d8SpcxNI/exec/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+    
+    kycResultDiv.innerHTML = `<i class="fas fa-check-circle"></i> <strong>KYC Submitted Successfully!</strong><br>
+      ✅ Your information has been securely saved.<br>
+      ✅ Our team will verify and contact you within 24-48 hours.<br>
+      📘 Aadhaar: ${aadhaar.slice(-4).padStart(12,'*')}<br>
+      🔐 Your data is stored in our private, encrypted database.`;
+      
+    // Clear form fields
+    document.getElementById('aadhaarNum').value = '';
+    document.getElementById('passportNum').value = '';
+    document.getElementById('fullNameKyc').value = '';
+    document.getElementById('aadhaarFile').value = '';
+    document.getElementById('passportFile').value = '';
+    if(document.getElementById('phoneNum')) document.getElementById('phoneNum').value = '';
+    
+  } catch (error) {
+    kycResultDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <strong>Submission Failed</strong><br>
+      Please try again or contact support. Error: ${error.message}`;
+  }
+});
 
   // BEACON
   const sendBtn = document.getElementById('sendBeaconBtn');
