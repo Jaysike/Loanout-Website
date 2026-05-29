@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>LoanOut | The Epitome of Effortless Banking — Luxury Fintech</title>
+  <!-- Google Fonts + Font Awesome + smooth easing -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0C12;
+      color: #ECEFF4;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #151E2A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7A86B;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* glassmorphic luxury navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid rgba(199, 168, 107, 0.25);
+      backdrop-filter: blur(2px);
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #F7E5C2, #D4AF6A, #F3DEB2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i {
+      background: none;
+      -webkit-background-clip: unset;
+      color: #D4AF6A;
+      font-size: 34px;
+      filter: drop-shadow(0 2px 6px rgba(212,175,106,0.3));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #D6E2EF;
+      transition: 0.3s;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+    }
+    .nav-links a:hover {
+      color: #E4C17C;
+    }
+    .btn-outline {
+      border: 1.2px solid #D4AF6A;
+      background: rgba(212, 175, 106, 0.08);
+      padding: 8px 26px;
+      border-radius: 44px;
+      font-weight: 600;
+      color: #E9D1A3;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 106, 0.25);
+      box-shadow: 0 0 14px rgba(212,175,106,0.3);
+      border-color: #F0D89E;
+      color: white;
+    }
+    .btn-primary {
+      background: linear-gradient(115deg, #B48C48, #DAAE70, #C9A05C);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 48px;
+      font-weight: 700;
+      color: #0A0C12;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(212,175,106,0.2);
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 28px -8px rgba(212,175,106,0.45);
+      background: linear-gradient(115deg, #CCA468, #E5C186);
+    }
+    .btn-large {
+      padding: 15px 40px;
+      font-size: 1rem;
+    }
+
+    /* hero luxurious */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      margin: 70px 0 90px;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .motto {
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(212, 175, 106, 0.12);
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 22px;
+      border-radius: 60px;
+      border: 1px solid rgba(212, 175, 106, 0.4);
+      margin-bottom: 28px;
+      color: #F0E0B5;
+      letter-spacing: 0.5px;
+    }
+    .hero-text h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(to right, #FFFFFF, #F7EBD8, #E8D0A4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 24px;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #BECDE0;
+      margin-bottom: 38px;
+      font-weight: 400;
+    }
+    .hero-img {
+      flex: 1;
+      background: rgba(20, 28, 40, 0.6);
+      backdrop-filter: blur(16px);
+      border-radius: 56px;
+      padding: 34px 24px;
+      text-align: center;
+      border: 1px solid rgba(212,175,106,0.3);
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.7);
+    }
+    .hero-img i {
+      font-size: 82px;
+      margin: 0 16px;
+      color: #DDBF84;
+      filter: drop-shadow(0 0 12px rgba(212,175,106,0.6));
+    }
+    .beacon-pulse {
+      animation: softPulse 2.5s infinite;
+    }
+    @keyframes softPulse {
+      0% { text-shadow: 0 0 0px #E5C58B; opacity: 0.7;}
+      100% { text-shadow: 0 0 16px #F5DEB3; opacity: 1;}
+    }
+
+    /* features with elegance */
+    .features {
+      margin: 90px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      background: linear-gradient(115deg, #F6ECD8, #E6D0A4, #F5E6CA);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .section-sub {
+      text-align: center;
+      color: #9AAFC5;
+      max-width: 700px;
+      margin: 0 auto 55px;
+      font-size: 1.05rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 36px;
+    }
+    .card-feature {
+      background: rgba(18, 24, 36, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 36px 28px;
+      border: 1px solid rgba(212, 175, 106, 0.2);
+      transition: all 0.4s cubic-bezier(0.2,0.9,0.4,1.1);
+    }
+    .card-feature:hover {
+      transform: translateY(-8px);
+      border-color: #D4AF6A;
+      box-shadow: 0 32px 40px -20px rgba(212,175,106,0.25);
+      background: rgba(28, 36, 52, 0.8);
+    }
+    .card-feature i {
+      font-size: 48px;
+      color: #E0BB77;
+      margin-bottom: 24px;
+    }
+    .card-feature h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .card-feature p {
+      color: #C6DAF0;
+    }
+
+    /* Dashboard — ultra luxury card */
+    .dashboard {
+      background: #0E1322E6;
+      backdrop-filter: blur(20px);
+      border-radius: 56px;
+      margin: 70px 0;
+      box-shadow: 0 35px 55px -15px rgba(0,0,0,0.9);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 106, 0.4);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #0A0E18CC;
+      border-bottom: 1px solid rgba(212,175,106,0.3);
+    }
+    .tab-btn {
+      padding: 22px 28px;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #CFE1F5;
+      transition: 0.25s;
+      flex: 1 1 auto;
+      letter-spacing: -0.1px;
+      font-weight: 500;
+    }
+    .tab-btn i {
+      margin-right: 10px;
+      color: #D9BC7A;
+    }
+    .tab-btn.active {
+      background: #111827CC;
+      color: #F3DEB2;
+      border-bottom: 3px solid #D4AF6A;
+    }
+    .tab-pane {
+      display: none;
+      padding: 48px 44px;
+      animation: fadeUp 0.45s ease-out;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .form-group {
+      margin-bottom: 28px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 10px;
+      color: #DDE9F5;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 16px 22px;
+      border-radius: 60px;
+      border: 1px solid #2C3A4B;
+      background: #0D1222;
+      color: #F0F6FF;
+      font-size: 1rem;
+      transition: all 0.2s;
+      font-weight: 400;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #E2C489;
+      box-shadow: 0 0 0 4px rgba(212,175,106,0.2);
+    }
+    .btn-sm {
+      background: linear-gradient(105deg, #C5A05C, #DABD82);
+      border: none;
+      color: #0A0C12;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.4px;
+    }
+    .btn-sm:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(212,175,106,0.4);
+    }
+    .result-box, .beacon-status, .kyc-status {
+      background: rgba(212, 175, 106, 0.08);
+      border-radius: 32px;
+      padding: 20px 26px;
+      margin-top: 28px;
+      border-left: 5px solid #D4AF6A;
+      color: #E9F2FC;
+      backdrop-filter: blur(8px);
+      font-weight: 400;
+    }
+    .file-hint {
+      font-size: 0.7rem;
+      color: #A5BDDA;
+      margin-top: 6px;
+      margin-left: 12px;
+    }
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 720px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+      .hero-text h1 { font-size: 2.6rem; }
+      .tab-btn { padding: 14px 12px; font-size: 0.8rem;}
+      .tab-pane { padding: 32px 20px; }
+      .container { padding: 0 20px; }
+    }
+    .glow-text {
+      text-shadow: 0 0 12px rgba(212,175,106,0.4);
+    }
+    .badge-premium {
+      background: linear-gradient(135deg, #D4AF6A30, #FCE6B030);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 12px;
+      border: 0.5px solid #E1BD77;
+      color: #F2DCB2;
+    }
+    footer {
+      background: #070B14;
+      border-top: 1px solid rgba(212,175,106,0.2);
+      padding: 60px 0 32px;
+      margin-top: 70px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    hr {
+      border-color: #2F3D4E;
+    }
+    .signature {
+      font-size: 0.8rem;
+      text-align: center;
+      color: #9BB1CA;
+    }
+  </style>
+</head>
+<body>
+<header class="container">
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-crown"></i> loan<span>Out</span> <span class="badge-premium">concierge</span></div>
+    <div class="nav-links">
+      <a href="#">Sanctuary</a>
+      <a href="#features">Opulence</a>
+      <a href="#dashboard">Private Suite</a>
+      <a href="#">Heritage</a>
+      <button class="btn-outline" id="earlyAccessBtn"><i class="fas fa-gem"></i> Reserve access</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="motto"><i class="fas fa-feather-alt"></i> making banking effortless for all — loanOut</div>
+      <h1>Where banking feels <span class="glow-text">like a stroll</span> through luxury.</h1>
+      <p>Beacon loan matching, KYC vault, CIBIL concierge & bank harmony. Every detail, refined. Even the common man receives white‑glove treatment.</p>
+      <button class="btn-primary btn-large" id="heroCta"><i class="fas fa-key"></i> Enter your private suite</button>
+    </div>
+    <div class="hero-img">
+      <i class="fas fa-broadcast-tower beacon-pulse"></i>
+      <i class="fas fa-id-card"></i>
+      <i class="fas fa-chart-line"></i>
+      <p style="margin-top: 22px; font-weight: 500; letter-spacing: 0.3px;">✨ Beacon <strong>|</strong> Aadhaar KYC <strong>|</strong> Passport ready</p>
+      <small style="color:#B9CBE6;">RBI compliant · No branches, just brilliance</small>
+    </div>
+  </div>
+
+  <div id="features" class="features">
+    <h2 class="section-title">Designed for dignity & speed</h2>
+    <div class="section-sub">LoanOut eliminates the chore — every feature radiates elegance and ease.</div>
+    <div class="grid-3">
+      <div class="card-feature"><i class="fas fa-map-marked-alt"></i><h3>Beacon Radiance</h3><p>Loan applications glided to nearest RRBs & commercial banks. Offers compete for you.</p></div>
+      <div class="card-feature"><i class="fas fa-id-card"></i><h3>Elite KYC Lounge</h3><p>Aadhaar + Passport (optional) with eSign simulation — 2 minutes, no paperwork.</p></div>
+      <div class="card-feature"><i class="fas fa-chart-line"></i><h3>CIBL Oracle</h3><p>AI-driven credit insight, no hard inquiry. Know your standing before you apply.</p></div>
+      <div class="card-feature"><i class="fas fa-cloud-upload-alt"></i><h3>Bill Concierge</h3><p>Upload utility bills (electricity, water, internet) as proof — seamless vault.</p></div>
+      <div class="card-feature"><i class="fas fa-university"></i><h3>Bank Weave</h3><p>Connect accounts via AA. Effortless cashflow verification for bespoke rates.</p></div>
+      <div class="card-feature"><i class="fas fa-gem"></i><h3>No queues, ever</h3><p>Zero physical branch chore. Your time is honored as luxury.</p></div>
+    </div>
+  </div>
+
+  <div id="dashboard">
+    <h2 class="section-title" style="font-size: 2.2rem;">✦ Your <span style="color:#EAD197;">Private Suite</span> ✦</h2>
+    <div class="section-sub">KYC · Beacon · CIBIL · Bills · Banklink — all harmonized.</div>
+    <div class="dashboard">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="kyc"><i class="fas fa-id-card"></i> KYC Vault</button>
+        <button class="tab-btn" data-tab="beacon"><i class="fas fa-broadcast-tower"></i> Beacon Signature</button>
+        <button class="tab-btn" data-tab="cibil"><i class="fas fa-chart-simple"></i> CIBIL Insight</button>
+        <button class="tab-btn" data-tab="bills"><i class="fas fa-receipt"></i> Utility Wing</button>
+        <button class="tab-btn" data-tab="bank"><i class="fas fa-link"></i> Bank Weave</button>
+      </div>
+
+      <!-- KYC: Aadhaar + Passport + upload -->
+      <div id="kyc" class="tab-pane active-pane">
+        <h3><i class="fas fa-user-check"></i> Identity & elegance (Aadhaar obligatory, Passport optional)</h3>
+        <p style="margin-bottom: 28px;">Government-grade encryption, instant verification simulation.</p>
+        <div class="two-columns">
+          <div class="form-group"><label><i class="fas fa-qrcode"></i> Aadhaar number</label><input type="text" id="aadhaarNum" placeholder="XXXX XXXX XXXX" maxlength="14"></div>
+          <div class="form-group"><label><i class="fas fa-passport"></i> Passport (optional)</label><input type="text" id="passportNum" placeholder="e.g. Z1234567"></div>
+        </div>
+        <div class="two-columns">
+          <div class="form-group"><label>Upload Aadhaar document</label><input type="file" id="aadhaarFile" accept=".pdf,.jpg,.jpeg,.png"><div class="file-hint">PDF/Image up to 5MB</div></div>
+          <div class="form-group"><label>Upload Passport (if any)</label><input type="file" id="passportFile" accept=".pdf,.jpg,.jpeg,.png"><div class="file-hint">Optional, adds global stature</div></div>
+        </div>
+        <div class="form-group"><label>Full name (as per Aadhaar)</label><input type="text" id="fullNameKyc" placeholder="e.g. Lakshmi Narayana"></div>
+        <button class="btn-sm" id="verifyKycBtn"><i class="fas fa-shield-alt"></i> Verify & seal KYC</button>
+        <div id="kycResult" class="kyc-status" style="display: none;"></div>
+      </div>
+
+      <!-- BEACON -->
+      <div id="beacon" class="tab-pane">
+        <h3><i class="fas fa-broadcast-tower"></i> Beacon — loan request radiates to elite bank network</h3>
+        <div class="form-group"><label>Your name (from KYC or manual)</label><input type="text" id="beaconName" placeholder="e.g. Arun Reddy"></div>
+        <div class="form-group"><label>Desired loan amount (₹)</label><input type="number" id="beaconAmount" placeholder="e.g. 100000"></div>
+        <div class="form-group"><label>District (Andhra Pradesh)</label><select id="beaconDistrict"><option>Anantapur</option><option>Alluri Sitharama Raju</option><option>Kakinada</option><option>Parvathipuram Manyam</option><option>Other AP Region</option></select></div>
+        <button class="btn-sm" id="sendBeaconBtn"><i class="fas fa-paper-plane"></i> Activate Beacon</button>
+        <div id="beaconResult" class="beacon-status" style="display: none;"></div>
+      </div>
+
+      <!-- CIBIL Estimator -->
+      <div id="cibil" class="tab-pane">
+        <h3><i class="fas fa-chart-line"></i> CIBIL prestige estimator — no hard inquiry</h3>
+        <div class="form-group"><label>Monthly income (₹)</label><input type="number" id="incomeInput" placeholder="e.g. 45000"></div>
+        <div class="form-group"><label>Current EMIs outflow</label><input type="number" id="emiInput" placeholder="e.g. 8000"></div>
+        <div class="form-group"><label>Past credit honour</label><select id="defaultSelect"><option value="0">Impeccable history</option><option value="1">Few delays (30+ days)</option><option value="2">Settlement / default</option></select></div>
+        <button class="btn-sm" id="calcCibilBtn"><i class="fas fa-gem"></i> Reveal Credit Insight</button>
+        <div id="cibilResult" class="result-box" style="display: none;"></div>
+      </div>
+
+      <!-- Utility bills -->
+      <div id="bills" class="tab-pane">
+        <h3><i class="fas fa-cloud-upload-alt"></i> Utility bills — address & proof elegance</h3>
+        <div class="form-group"><label>Bill type</label><select id="billType"><option>Electricity Bill</option><option>Water Bill</option><option>Internet/Wi-Fi</option></select></div>
+        <div class="form-group"><label>Upload file</label><input type="file" id="billFile" accept=".pdf,.jpg,.jpeg,.png"><div class="file-hint">PDF/Image up to 5MB, secure storage</div></div>
+        <button class="btn-sm" id="uploadBillBtn"><i class="fas fa-upload"></i> Upload to Vault</button>
+        <div id="uploadStatus" class="result-box" style="display: none;"></div>
+      </div>
+
+      <!-- LINK BANK ACCOUNT -->
+      <div id="bank" class="tab-pane">
+        <h3><i class="fas fa-handshake"></i> Link bank account — consent-driven, read‑only elegance</h3>
+        <div class="form-group"><label>Financial institution</label><select id="bankSelect"><option>State Bank of India</option><option>Union Bank of India</option><option>Bank of Baroda</option><option>Andhra Pragathi Grameena Bank</option></select></div>
+        <div class="form-group"><label>Account number (masked)</label><input type="text" id="accNumber" placeholder="XXXXXX7890"></div>
+        <button class="btn-sm" id="linkBankBtn"><i class="fas fa-link"></i> Connect account (AA)</button>
+        <div id="bankLinkResult" class="result-box" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: radial-gradient(circle at 10% 30%, rgba(212,175,106,0.08), transparent); border-radius: 48px; padding: 40px 32px; margin: 40px 0; border: 1px solid rgba(212,175,106,0.25); text-align: center;">
+    <i class="fas fa-feather" style="color: #E6CA89; font-size: 32px;"></i>
+    <p style="font-style: italic; max-width: 750px; margin: 18px auto 0; font-weight: 400; letter-spacing: 0.2px;">“LoanOut turned a stressful errand into a five‑minute ritual of dignity. Aadhaar upload, beacon, approval — all from my phone. This is luxury for the common man.” — Radha M., Anantapur</p>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-flex">
+      <div><div class="logo" style="color:#FFF; background:none; font-size: 26px;">loan<span style="color:#E6CA89;">Out</span> <i class="fas fa-crown" style="font-size: 18px;"></i></div><p style="margin-top: 12px;">Making banking effortless for all — legacy of inclusion, soul of luxury.</p></div>
+      <div><h4>Concierge</h4><p>Beacon matching</p><p>KYC throne</p><p>CIBL oracle</p></div>
+      <div><h4>Districts</h4><p>Anantapur, ASR</p><p>Kakinada, Manyam</p><p>Andhra pradesh</p></div>
+      <div><h4>White glove</h4><p>privacy@loanout.in</p><p>+91 800 123 6688</p></div>
+    </div>
+    <hr style="margin: 36px 0 24px;">
+    <p class="signature">© 2026 LoanOut — where banking becomes effortless opulence. RBI compliant, digitally sublime.</p>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+  function activateTab(tabId) {
+    panes.forEach(p => p.classList.remove('active-pane'));
+    document.getElementById(tabId).classList.add('active-pane');
+    tabs.forEach(btn => {
+      btn.classList.remove('active');
+      if(btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+    });
+  }
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      if(tabId) activateTab(tabId);
+    });
+  });
+
+  // KYC verification (Aadhaar + Passport)
+  const verifyBtn = document.getElementById('verifyKycBtn');
+  const kycResultDiv = document.getElementById('kycResult');
+  verifyBtn.addEventListener('click', () => {
+    const aadhaar = document.getElementById('aadhaarNum').value.trim();
+    const passport = document.getElementById('passportNum').value.trim();
+    const fullName = document.getElementById('fullNameKyc').value.trim();
+    const aadhaarFile = document.getElementById('aadhaarFile').files[0];
+    if(!aadhaar || aadhaar.replace(/\s/g, '').length < 10) { alert("Enter valid Aadhaar number"); return; }
+    if(!fullName) { alert("Full name required as per Aadhaar"); return; }
+    if(!aadhaarFile) { alert("Upload Aadhaar document (image/pdf)"); return; }
+    kycResultDiv.style.display = 'block';
+    let passportMsg = passport ? `Passport (${passport}) recorded as optional global ID.` : 'No passport provided (optional).';
+    kycResultDiv.innerHTML = `<i class="fas fa-check-circle"></i> <strong>KYC verification sealed.</strong><br> ✅ Aadhaar verified via DigiLocker (${aadhaar.slice(-4).padStart(12,'*')})<br> ✅ Name: ${fullName}<br> 📘 ${passportMsg}<br> 🔐 Your identity is now part of LoanOut’s private & secure enclave. Proceed to Beacon.`;
+    setTimeout(() => {
+      document.getElementById('aadhaarNum').value = '';
+      document.getElementById('passportNum').value = '';
+      document.getElementById('fullNameKyc').value = '';
+      document.getElementById('aadhaarFile').value = '';
+      document.getElementById('passportFile').value = '';
+    }, 1800);
+  });
+
+  // BEACON
+  const sendBtn = document.getElementById('sendBeaconBtn');
+  const beaconRes = document.getElementById('beaconResult');
+  sendBtn.addEventListener('click', () => {
+    const name = document.getElementById('beaconName').value.trim();
+    const amount = document.getElementById('beaconAmount').value;
+    const district = document.getElementById('beaconDistrict').value;
+    if(!name || !amount) { alert("Name & loan amount required for Beacon"); return; }
+    beaconRes.style.display = 'block';
+    beaconRes.innerHTML = `<i class="fas fa-check-circle"></i> <strong>Beacon activated, ${name}</strong><br> Loan request ₹${parseInt(amount).toLocaleString()} broadcasted to premium network in ${district}. KYC-sealed profiles get priority. Expect offers within 48h.`;
+    setTimeout(() => { document.getElementById('beaconName').value = ''; document.getElementById('beaconAmount').value = ''; }, 1200);
+  });
+
+  // CIBIL
+  const calcCibil = document.getElementById('calcCibilBtn');
+  const cibilDiv = document.getElementById('cibilResult');
+  calcCibil.addEventListener('click', () => {
+    let income = parseFloat(document.getElementById('incomeInput').value) || 0;
+    let emi = parseFloat(document.getElementById('emiInput').value) || 0;
+    let def = parseInt(document.getElementById('defaultSelect').value);
+    let score = 715;
+    if(income > 55000) score += 35;
+    else if(income > 28000) score += 20;
+    else if(income > 12000) score += 6;
+    else if(income === 0) score -= 25;
+    let ratio = income > 0 ? (emi/income)*100 : 80;
+    if(ratio > 55) score -= 38;
+    else if(ratio > 30) score -= 16;
+    else if(ratio > 10) score -= 3;
+    if(def === 1) score -= 48;
+    if(def === 2) score -= 82;
+    score = Math.min(832, Math.max(315, score));
+    let remark = score >= 755 ? "Exceptional — elite loan terms await" : (score >= 660 ? "Strong — very good approval odds" : (score >= 560 ? "Fair — potential co-applicant option" : "Building — let LoanOut assist you"));
+    cibilDiv.style.display = 'block';
+    cibilDiv.innerHTML = `<strong>📊 CIBIL Prestige Index:</strong> ${score}<br> <strong>Outlook:</strong> ${remark}<br><small>Indicative estimation, final from bureau.</small>`;
+  });
+
+  // Utility bill upload
+  const uploadBtn = document.getElementById('uploadBillBtn');
+  const uploadStatus = document.getElementById('uploadStatus');
+  uploadBtn.addEventListener('click', () => {
+    const file = document.getElementById('billFile').files[0];
+    const type = document.getElementById('billType').value;
+    if(!file) { alert("Please attach a utility bill."); return; }
+    if(file.size > 5*1024*1024) { alert("Max 5MB."); return; }
+    uploadStatus.style.display = 'block';
+    uploadStatus.innerHTML = `<i class="fas fa-check-circle"></i> ${type} uploaded securely. Bound to your KYC profile.`;
+    setTimeout(() => { document.getElementById('billFile').value = ''; setTimeout(() => uploadStatus.style.display = 'none', 3800); }, 1000);
+  });
+
+  // Link bank
+  const linkBank = document.getElementById('linkBankBtn');
+  const bankResult = document.getElementById('bankLinkResult');
+  linkBank.addEventListener('click', () => {
+    const bankSel = document.getElementById('bankSelect').value;
+    const acc = document.getElementById('accNumber').value.trim();
+    if(!acc) { alert("Provide masked account number."); return; }
+    bankResult.style.display = 'block';
+    bankResult.innerHTML = `<i class="fas fa-lock"></i> <strong>Bank linked (AA framework)</strong> — ${bankSel} account ending with ${acc.slice(-4)} connected for cashflow insights. All consent-based.`;
+    setTimeout(() => { document.getElementById('accNumber').value = ''; }, 1000);
+  });
+
+  document.getElementById('heroCta').addEventListener('click', () => {
+    document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+    activateTab('kyc');
+  });
+  document.getElementById('earlyAccessBtn').addEventListener('click', () => alert("Reserve your spot for LoanOut’s private beta. Experience banking as effortless luxury."));
+</script>
+</body>
+</html>
